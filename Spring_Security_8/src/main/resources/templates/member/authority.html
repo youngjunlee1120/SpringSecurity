@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title></title>
+
+</head>
+<body>
+	<div>
+		<div>
+			<h3>권한 목록</h3>
+		</div>
+		
+		<div>
+			<table border="1">
+				<thead>
+					<tr>
+						<th>권한코드</th>
+						<th>권한명</th>
+						<th>설명</th>					
+						<th>보유</th>					
+						<th>관리</th>
+					</tr>
+				</thead>
+				
+				<tbody>
+					<tr th:if="${list.size() < 1}" >
+						<td colspan="4">검색 된 권한 없습니다</td>
+					</tr>
+					
+					<tr th:each="item : ${list}" >
+						<td th:text="${item.authority}">-</td>
+						<td th:text="${item.label}">-</td>
+						<td th:text="${item.descript}">-</td>						
+						<td><p th:if="${item.id != null}">O</p></td>						
+						<td>
+							<a th:if="${item.id == null}" th:href="@{|add/${item.authority}|}">추가</a>
+							<a th:if="${item.id != null}" th:href="@{|delete/${item.authority}|}">삭제</a>
+						</td>
+					</tr>
+				</tbody>
+				
+				<tfoot>
+				
+				</tfoot>
+			</table>
+		</div>
+		
+		<div>
+			<div><a href="../../list">이전</a></div>
+		</div>
+	</div>
+</body>
+
+</html>

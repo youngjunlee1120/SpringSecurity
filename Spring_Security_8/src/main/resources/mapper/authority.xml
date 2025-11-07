@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  
+  <mapper namespace="authority">
+  
+  	<select id="list" resultType="Authority">
+  		SELECT * FROM authority
+  	</select>
+  	
+  	<select id="list_member" resultType="Authority">
+  		SELECT *
+		FROM authority a
+		LEFT JOIN member_authority ma 
+		ON a.authority = ma.authority and ma.id = #{id}
+  	</select>
+  	
+  	<insert id="add">
+  		INSERT INTO authority 
+  		VALUES (#{authority}, #{label}, #{descript})
+  	</insert>
+  	
+  	<insert id="add_member">
+  		INSERT INTO member_authority 
+  		VALUES (#{id}, #{authority})
+  	</insert>
+  	
+  	<update id="update">
+  		UPDATE authority 
+  		SET label=#{label}, descript=#{descript} 
+  		WHERE authority=#{authority} 
+  	</update>
+  	
+  	<delete id="delete">
+  		DELETE FROM authority 
+  		WHERE authority=#{authority} 
+  	</delete>
+  	
+  	<delete id="delete_member">
+  		DELETE FROM member_authority 
+  		WHERE id=#{id} AND authority=#{authority} 
+  	</delete>
+  	
+  	<select id="item" resultType="Authority">
+  		SELECT * FROM authority
+  		WHERE authority=#{authority}
+  	</select>
+  </mapper>
+  

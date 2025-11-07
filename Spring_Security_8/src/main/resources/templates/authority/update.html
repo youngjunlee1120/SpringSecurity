@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title></title>
+</head>
+<body>
+	<div>
+		<div>
+			<h3>권한 변경</h3>
+		</div>
+
+		<div>
+			<form method="post">
+				<div>
+					<div><label>권한코드</label></div>
+					<div><input type="text" name="authority" th:value="${item.authority}" readonly></div>
+				</div>
+				
+				<div>
+					<div><label>권한명</label></div>
+					<div><input type="text" name="label" th:value="${item.label}"></div>
+				</div>
+				
+				<div>
+					<div><label>설명: </label></div>
+					<div><input type="text" name="descript" th:value="${item.descript}"></div>
+				</div>
+				
+				<div>
+					<div><button>변경</button></div>
+					<div><a href="../list"><button type="button">취소</button></a></div>
+				</div>
+			</form>
+		</div>
+	</div>
+</body>
+</html>
